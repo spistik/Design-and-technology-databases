@@ -5,7 +5,7 @@ services:
     environment:
       POSTGRES_DB: ${POSTGRES_DB:-mydb}
       POSTGRES_USER: ${POSTGRES_USER:-postgres}
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-123123}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-1234}
     volumes:
       - postgres_data:/var/lib/postgresql/data
     ports:
@@ -17,10 +17,11 @@ services:
       retries: 5
 
   web:
+    user: "${UID:-1000}:${GID:-1000}"
     build: .
     container_name: django_web
     environment:
-      DATABASE_URL: postgresql://${POSTGRES_USER:-postgres}:${POSTGRES_PASSWORD:-123123}@db:5432/${POSTGRES_DB:-mydb}
+      DATABASE_URL: postgresql://${POSTGRES_USER:-postgres}:${POSTGRES_PASSWORD:-1234}@db:5432/${POSTGRES_DB:-mydb}
     depends_on:
       db:
         condition: service_healthy
